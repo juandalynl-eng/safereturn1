@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a43">
+    <meta name="description" content="SafeReturn: Offline-ready emergency child and autism elopement protocol, dispatch summary generator, and printable alert flyer.">
+    <title>SafeReturn | Autism & Emergency Child Protocol</title>
+
+    <!-- PWA, Favicon & Mobile Meta Tags -->
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" href="./icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SafeReturn">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #172b4d;
+            background: #f4f6f8;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; line-height: 1.5; }
+        header {
+            background: #102a43;
+            color: #fff;
+            padding: 1.25rem max(1rem, calc((100% - 900px) / 2));
+        }
+        header h1 { margin: 0; font-size: 1.35rem; font-weight: 700; }
+        main { max-width: 900px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
+        
+        .alert-banner {
+            padding: 1.25rem;
+            border-left: 6px solid #d32f2f;
+            background: #ffebee;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        .alert-banner h2 { margin: 0 0 0.5rem; font-size: 1.25rem; color: #b71c1c; }
+        .button-group { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+        
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.15rem;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.15s ease, background-color 0.15s ease;
+        }
+        .button:hover { opacity: 0.92; }
+        .btn-emergency { background: #b71c1c; color: #fff; }
+        .btn-primary { background: #146c94; color: #fff; }
+        .btn-secondary { background: #334e68; color: #fff; }
+        .btn-confirm-danger { background: #b71c1c; color: #fff; }
+        
+        .card {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: #fff;
+            border: 1px solid #d9e2ec;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(16,42,67,0.05);
+        }
+        .card h2 { margin-top: 0; font-size: 1.2rem; }
+        .section-subhead {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #102a43;
+            margin: 1.5rem 0 0.5rem;
+            padding-bottom: 0.3rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .steps { padding-left: 1.25rem; margin: 0; }
+        .steps li { margin-bottom: 0.6rem; }
+        .note { color: #486581; font-size: 0.88rem; margin-top: 1rem; }
+
+        .assistant-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            flex-shrink: 0;
+        }
+        .assistant-ctrl-btn {
+            border: none;
+            border-radius: 4px;
+            padding: 0.4rem 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.8rem;
+            color: #fff;
+        }
+        
+        /* Form Layout */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+        .form-field { display: flex; flex-direction: column; gap: 0.35rem; }
+        .form-field label { font-size: 0.85rem; font-weight: 600; }
+        .form-field input, .form-field select, .form-field textarea {
+            padding: 0.6rem 0.75rem;
+            border: 1px solid #bcccdc;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            background-color: #fff;
+        }
+
+        /* Checkbox Hazard Pill */
+        .hazard-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: #fff3e0;
+            border: 1px solid #ffe0b2;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            cursor: pointer;
+        }
+        .hazard-toggle input[type="checkbox"] {
+            width: 1.25rem;
+            height: 1.25rem;
+            accent-color: #d32f2f;
+            cursor: pointer;
+        }
+        .hazard-toggle-label {
+            font-weight: 700;
+            color: #b71c1c;
+            font-size: 0.92rem;
+        }
+
+        /* Voice & Action Input Wrappers */
+        .input-action-wrapper {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .input-action-wrapper input {
+            width: 100%;
+            padding-right: 2.75rem;
+        }
+        .input-action-wrapper.multi-action input {
+            padding-right: 4.8rem;
+        }
+        .action-icon-btn {
+            position: absolute;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1.15rem;
+            padding: 0.35rem;
+            border-radius: 50%;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .action-icon-btn:hover { background: #e2e8f0; }
+        .action-icon-btn.mic { right: 0.35rem; }
+        .action-icon-btn.gps { right: 2.4rem; }
+        
+        .action-icon-btn.listening {
+            background: #ffebee;
+            color: #c92a2a;
+            animation: mic-pulse 1.2s infinite ease-in-out;
+        }
+        @keyframes mic-pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(201, 42, 42, 0.4); }
+            70% { transform: scale(1.15); box-shadow: 0 0 0 8px rgba(201, 42, 42, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(201, 42, 42, 0); }
+        }
+
+        .action-row {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+        
+        footer {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            padding: 0 1rem;
+            color: #486581;
+            font-size: 0.85rem;
+        }
+        .privacy-notice {
+            background: #f0f4f8;
+            border: 1px solid #d9e2ec;
+            border-radius: 6px;
+            padding: 0.85rem 1rem;
+            margin-bottom: 0.85rem;
+            color: #102a43;
+        }
+        a:focus-visible, button:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+
+        /* Print Settings: Formatted Missing Flyer Display */
+        @media screen {
+            .print-only { display: none !important; }
+        }
+
+        @media print {
+            body * { visibility: hidden !important; }
+            #print-flyer, #print-flyer * { visibility: visible !important; }
+            #print-flyer {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                display: block !important;
+                border: 4px solid #b71c1c;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>SafeReturn | Missing Child & Autism Elopement Protocol</h1>
+    </header>
+
+    <main>
+        <!-- 1. Emergency Dispatch Banner -->
+        <section class="alert-banner" aria-labelledby="urgent-heading">
+            <h2 id="urgent-heading">If your child has wandered or is missing, act immediately</h2>
+            <p>There is <strong>no waiting period</strong> required before reporting a missing child to law enforcement.</p>
+            <div class="button-group">
+                <a class="button btn-emergency" href="tel:911">Call 911 (US/CA)</a>
+                <a class="button btn-primary" href="tel:18008435678">Call NCMEC (1-800-843-5678)</a>
+                <a class="button btn-secondary" href="https://www.missingkids.org/gethelpnow" target="_blank" rel="noopener noreferrer">NCMEC Online Resources</a>
+            </div>
+        </section>
+
+        <!-- 2. Dispatch Info Generator -->
+        <section class="card" aria-labelledby="prep-heading">
+            <h2 id="prep-heading">Prepare Details for 911 / Search & Rescue Teams</h2>
+            <p style="font-size: 0.9rem; color: #486581;">Fill in these details or use guided voice intake. <em>Saved profiles and checklists work offline on your device; voice recognition may require microphone permission and an active connection depending on your browser.</em></p>
+            
+            <!-- Voice Assistant In-Progress / Status Banner -->
+            <div id="voice-assistant-banner" style="display: none; background: #e3f2fd; border-left: 5px solid #1976d2; padding: 0.85rem 1rem; border-radius: 6px; margin-bottom: 1.25rem;">
+                <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 220px;">
+                        <strong id="assistant-step-title" style="color: #0d47a1; font-size: 0.95rem;">Voice Intake Active</strong>
+                        <p id="assistant-prompt-display" style="margin: 0.25rem 0 0; font-size: 0.9rem; color: #1e3a5f;">Starting intake...</p>
+                    </div>
+                    <div class="assistant-controls">
+                        <button type="button" id="btn-retry-step" class="assistant-ctrl-btn" onclick="retryCurrentStep()" style="background: #146c94;">Retry</button>
+                        <button type="button" id="btn-skip-step" class="assistant-ctrl-btn" onclick="skipCurrentStep()" style="background: #475569;">Skip</button>
+                        <button type="button" id="btn-stop-assistant" class="assistant-ctrl-btn" onclick="cancelVoiceAssistant()" style="background: #b71c1c;">Stop</button>
+                    </div>
+                </div>
+            </div>
+
+            <form id="dispatch-form" onsubmit="event.preventDefault(); copyDispatchSummary();">
+                <!-- Section 1: Core Physical Information -->
+                <div class="section-subhead">1. Identity, Caregiver Contact & Physical Descriptors</div>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="child-name">Child's Full Name & Nicknames</label>
+                        <div class="input-action-wrapper">
+                            <input type="text" id="child-name" placeholder="e.g., Alex Smith (AJ)">
+                            <button type="button" class="action-icon-btn mic" onclick="toggleDictation('child-name')" title="Dictate name">🎤</button>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="caregiver-contact">Parent / Guardian Name & Callback Phone</label>
+                        <div class="input-action-wrapper">
+                            <input type="text" id="caregiver-contact" placeholder="e.g., Jordan Smith - (555) 234-5678">
+                            <button type="button" class="action-icon-btn mic" onclick="toggleDictation('caregiver-contact')" title="Dictate caregiver contact">🎤</button>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="child-physical">Age, Height, Weight, Hair & Eye Color</label>
+                        <div class="input-action-wrapper">
+                            <input type="text" id="child-physical" placeholder="e.g., 7 yo, 4'0, 50 lbs, brown curly hair, brown eyes">
+                            <button type="button" class="action-icon-btn mic" onclick="toggleDictation('child-physical')" title="Dictate physical description">🎤</button>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="child-clothing">Clothing & Identifying Features</label>
+                        <div class="input-action-wrapper">
+                            <input type="text" id="child-clothing" placeholder="e.g., Blue hoodie, green sneakers, scar on left knee">
+                            <button type="button" class="action-icon-btn mic" onclick="toggleDictation('child-clothing')" title="Dictate clothing">🎤</button>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="last-seen">Last Seen Location & Time</label>
+                        <div class="input-action-wrapper multi-action">
+                            <input type="text" id="last-seen" placeholder="e.g., Oak Park playground at 3:15 PM">
+                            <button type="button" class="action-icon-btn gps" onclick="captureCurrentLocation()" title="Attach Current GPS Pin">📍</button>
+                            <button type="button" class="action-icon-btn mic" onclick="toggleDictation('last-seen')" title="Dictate location">🎤</button>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="child-photo">Recent High-Res Photo</label>
+                        <input type="file" id="child-photo" accept="image/*" onchange="previewChildPhoto(event)">
+                        <div id="photo-preview-container" style="display: none; margin-top: 0.5rem;">
+                            <img id="photo-preview" src="" alt="Child Preview" style="width: 100%; max-width: 140px; height: 140px; object-fit: cover; border-radius: 6px; border: 1px solid #bcccdc;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Autism, Sensory & Behavioral Profile -->
+                <div class="section-subhead">2. Autism, Communication & Search Considerations</div>
+                
+                <label class="hazard-toggle" for="water-attraction">
+                    <input type="checkbox" id="water-attraction">
+                    <span class="hazard-toggle-label">⚠️ CRITICAL: Child is heavily drawn to water (pools, retention ponds, creeks, canals)</span>
+                </label>
+
+                <div class="form-grid" style="margin-top: 1rem;">
+                    <div class="form-field">
+                        <label for="verbal-status">Verbal & Communication Status</label>
+                        <select id="verbal-status">
+                            <option value="Non-verbal (Does not speak)">Non-verbal (Does not speak)</option>
+                            <option value="Minimally verbal / Single words">Minimally verbal / Single words</option>
+                            <option value="Uses AAC Device / Communication Board">Uses AAC Device / Comm Board</option>
+                            <option value="Echolalic (Repeats phrases/words)">Echolalic (Repeats words heard)</option>
+                            <option value="Conversational / Verbal">Conversational / Verbal</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="name-response">Response to Name Being Called</label>
+                        <div class="input-action-wrapper">
+                            <input type="text" id="name-response" placeholder="e.g., Will hide, ignores name, runs if shouted at">
+                            <button type="button" class="action-icon-btn mic" onclick="toggleDictation('name-response')" title="Dictate response">🎤</button>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="sensory-triggers">Sensory Triggers to Avoid</label>
+                        <div class="input-action-wrapper">
+                            <input type="text" id="sensory-triggers" placeholder="e.g., Sirens, barking dogs, bright flashlights, physical touch">
+                            <button type="button" class="action-icon-btn mic" onclick="toggleDictation('sensory-triggers')" title="Dictate triggers">🎤</button>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="calming-cues">Calming Cues, Special Interests & Comfort Items</label>
+                        <div class="input-action-wrapper">
+                            <input type="text" id="calming-cues" placeholder="e.g., Loves Thomas the Train, sing Wheels on the Bus, offer sensory ball">
+                            <button type="button" class="action-icon-btn mic" onclick="toggleDictation('calming-cues')" title="Dictate cues">🎤</button>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="medical-tracking">Medical Conditions / Wearable Trackers</label>
+                        <div class="input-action-wrapper">
+                            <input type="text" id="medical-tracking" placeholder="e.g., Project Lifesaver #4210, Apple AirTag on shoe, asthma inhaler">
+                            <button type="button" class="action-icon-btn mic" onclick="toggleDictation('medical-tracking')" title="Dictate tracker">🎤</button>
+                        </div>
+                    </div>
+                </div>
+
+                <input type="file" id="backup-file-input" accept=".json,application/json" style="display: none;" onchange="handleBackupFileSelect(event)">
+
+                <div class="action-row">
+                    <button type="button" id="btn-start-assistant" class="button btn-emergency" onclick="startVoiceAssistant()">
+                        🎙️ Guided Voice Intake
+                    </button>
+                    <button type="button" class="button btn-primary" style="background: #0284c7;" onclick="shareReport()">
+                        📤 Share Details
+                    </button>
+                    <button type="submit" class="button btn-primary">
+                        📋 Copy Summary
+                    </button>
+                    <button type="button" class="button btn-secondary" onclick="prepareAndPrintFlyer()">
+                        🖨️ Print Alert Flyer
+                    </button>
+                    <button type="button" class="button btn-secondary" onclick="saveProfile()">
+                        💾 Save Profile
+                    </button>
+                    <button type="button" class="button btn-secondary" style="background: #1e3a5f;" onclick="exportProfileBackup()">
+                        ⬇️ Export Backup
+                    </button>
+                    <button type="button" class="button btn-secondary" style="background: #1e3a5f;" onclick="triggerBackupRestore()">
+                        ⬆️ Restore Backup
+                    </button>
+                    <button type="button" id="btn-clear-profile" class="button btn-secondary" style="background: #627d98;" onclick="clearSavedProfile()">
+                        Clear Saved
+                    </button>
+                    <button type="button" class="button btn-secondary" style="background: #475569;" onclick="loadDemoData()">
+                        🧪 Load Demo
+                    </button>
+                </div>
+                <p id="action-status" role="status" aria-live="polite" style="font-size: 0.88rem; font-weight: 600; color: #2e7d32; display: none; margin-top: 0.65rem;"></p>
+            </form>
+        </section>
+
+        <!-- 3. Immediate Checklist -->
+        <section class="card" aria-labelledby="checklist-heading">
+            <h2 id="checklist-heading">Immediate Autism Elopement Action Checklist</h2>
+            <ol class="steps">
+                <li><strong>Search Water First:</strong> <em>Over 70% of fatal elopement incidents involve drowning.</em> Check nearby swimming pools, retention ponds, decorative fountains, ditches, and hot tubs before anything else.</li>
+                <li><strong>Search Concealed Spaces:</strong> Check car trunks, under beds, crawlspaces, closets, and washer/dryers—autistic children frequently seek enclosed sensory refuge when overwhelmed.</li>
+                <li><strong>Call 911:</strong> State clearly: <em>"My child has autism and is missing. They are [verbal/non-verbal] and have high water attraction."</em> Ask for canine tracking teams immediately.</li>
+                <li><strong>Preserve Scent Articles:</strong> Do not touch their pillowcase, unwashed pajamas, or bedsheets so search dogs have clean scent targets.</li>
+            </ol>
+            <p class="note">This page is a guidance template. It does not initiate formal search operations or monitor emergency channels.</p>
+        </section>
+
+        <!-- Formatted Printable Missing Child Alert Poster (Visible only during printing) -->
+        <div id="print-flyer" class="print-only">
+            <div style="text-align: center; border-bottom: 3px solid #b71c1c; padding-bottom: 0.5rem; margin-bottom: 1rem;">
+                <h1 style="color: #b71c1c; margin: 0; font-size: 2.2rem; text-transform: uppercase; letter-spacing: 1px;">Missing Child / Autism Alert</h1>
+                <p style="margin: 0.2rem 0 0; font-size: 1.05rem; font-weight: bold; color: #102a43;">Immediately Notify Local Law Enforcement (Dial 911)</p>
+                <p id="flyer-timestamp" style="margin: 0.25rem 0 0; font-size: 0.85rem; color: #486581;"></p>
+            </div>
+            
+            <div id="flyer-water-warning" style="display: none; background: #ffebee; border: 2px solid #b71c1c; color: #b71c1c; font-weight: bold; padding: 0.5rem; text-align: center; margin-bottom: 1rem; font-size: 1.1rem;">
+                ⚠️ CRITICAL WATER HAZARD: CHILD IS HEAVILY ATTRACTED TO WATER. SEARCH NEARBY POOLS, PONDS & CREEKS FIRST.
+            </div>
+
+            <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+                <div id="flyer-photo-container" style="flex: 0 0 240px; display: none;">
+                    <img id="flyer-photo" src="" alt="Child Photograph" style="width: 240px; height: 240px; object-fit: cover; border: 2px solid #102a43; border-radius: 4px; display: block;" />
+                </div>
+                <div style="flex: 1;">
+                    <h2 id="flyer-name" style="margin-top: 0; font-size: 1.7rem; color: #102a43; border-bottom: 1px solid #d9e2ec; padding-bottom: 0.3rem;"></h2>
+                    <p style="margin: 0.35rem 0; font-size: 1rem;"><strong>Parent / Guardian Contact:</strong> <span id="flyer-caregiver"></span></p>
+                    <p style="margin: 0.35rem 0; font-size: 1rem;"><strong>Physical Description:</strong> <span id="flyer-physical"></span></p>
+                    <p style="margin: 0.35rem 0; font-size: 1rem;"><strong>Clothing & Identifiers:</strong> <span id="flyer-clothing"></span></p>
+                    <p style="margin: 0.35rem 0; font-size: 1rem;"><strong>Last Seen Location / Time:</strong> <span id="flyer-last-seen"></span></p>
+                    <p style="margin: 0.35rem 0; font-size: 1rem;"><strong>Communication:</strong> <span id="flyer-verbal"></span> | <strong>Name Response:</strong> <span id="flyer-name-response"></span></p>
+                    <p style="margin: 0.35rem 0; font-size: 1rem; color: #b71c1c;"><strong>Sensory Triggers to AVOID:</strong> <span id="flyer-triggers"></span></p>
+                    <p style="margin: 0.35rem 0; font-size: 1rem; color: #1b5e20;"><strong>Calming Cues & Approach:</strong> <span id="flyer-calming"></span></p>
+                    <p style="margin: 0.35rem 0; font-size: 1rem;"><strong>Medical / Trackers:</strong> <span id="flyer-tracking"></span></p>
+                    
+                    <div style="margin-top: 1rem; padding: 0.75rem; background: #f0f4f8; border-left: 5px solid #102a43;">
+                        <strong style="color: #102a43; font-size: 0.95rem;">DISPATCH NOTIFICATION:</strong>
+                        <p style="margin: 0.2rem 0 0; font-size: 0.9rem; color: #243b53;">If seen, do not chase or shout. Speak softly and notify <strong>911</strong> or NCMEC at <strong>1-800-843-5678</strong> immediately.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="privacy-notice">
+            <strong>🔒 100% Local &amp; Private:</strong> Your child's profile, photo, and safety details are stored strictly on this device in your browser's local database. No personal data is ever transmitted to or stored on an external server.
+        </div>
+        <p>Outside North America? Dial your national emergency dispatch number immediately (e.g., 112 in the European Union and UK, 999 in the UK, 000 in Australia).</p>
+    </footer>
+
+    <script>
+        let savedPhotoBase64 = '';
+        let pendingClearConfirm = false;
+        let clearConfirmTimeout = null;
+
+        // --- IndexedDB Database Operations ---
+        const DB_NAME = 'ChildSafetyAutismDB';
+        const DB_VERSION = 2;
+        const STORE_NAME = 'profiles';
+        const PROFILE_KEY = 'active_child_profile';
+
+        function openDatabase() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onupgradeneeded = (event) => {
+                    const db = event.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        db.createObjectStore(STORE_NAME);
+                    }
+                };
+                request.onsuccess = (event) => resolve(event.target.result);
+                request.onerror = (event) => reject(event.target.error);
+            });
+        }
+
+        // --- Photo Handling & Canvas Compression ---
+        function setPhotoPreview(dataUrl) {
+            const previewContainer = document.getElementById('photo-preview-container');
+            const previewImage = document.getElementById('photo-preview');
+
+            if (dataUrl && dataUrl.startsWith('data:image')) {
+                savedPhotoBase64 = dataUrl;
+                previewImage.src = dataUrl;
+                previewContainer.style.display = 'block';
+            } else {
+                savedPhotoBase64 = '';
+                previewImage.src = '';
+                previewContainer.style.display = 'none';
+            }
+        }
+
+        function compressImageFile(file, maxDimension = 600, quality = 0.8) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        let { width, height } = img;
+                        if (width > maxDimension || height > maxDimension) {
+                            if (width > height) {
+                                height = Math.round((height * maxDimension) / width);
+                                width = maxDimension;
+                            } else {
+                                width = Math.round((width * maxDimension) / height);
+                                height = maxDimension;
+                            }
+                        }
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        if (!ctx) {
+                            resolve(e.target.result);
+                            return;
+                        }
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = () => reject(new Error('Image load failed'));
+                    img.src = e.target.result;
+                };
+                reader.onerror = () => reject(new Error('File read failed'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function previewChildPhoto(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) {
+                setPhotoPreview('');
+                return;
+            }
+            try {
+                const compressedDataUrl = await compressImageFile(file, 600, 0.8);
+                setPhotoPreview(compressedDataUrl);
+                showNotification('Photo optimized and ready for offline storage.', 'success', 3000);
+            } catch (err) {
+                console.warn('Photo compression fallback:', err);
+                const reader = new FileReader();
+                reader.onload = (e) => setPhotoPreview(e.target.result);
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function collectProfileData() {
+            return {
+                name: document.getElementById('child-name').value,
+                caregiverContact: document.getElementById('caregiver-contact').value,
+                physical: document.getElementById('child-physical').value,
+                clothing: document.getElementById('child-clothing').value,
+                waterAttraction: document.getElementById('water-attraction').checked,
+                verbalStatus: document.getElementById('verbal-status').value,
+                nameResponse: document.getElementById('name-response').value,
+                sensoryTriggers: document.getElementById('sensory-triggers').value,
+                calmingCues: document.getElementById('calming-cues').value,
+                medicalTracking: document.getElementById('medical-tracking').value,
+                photo: savedPhotoBase64,
+                updatedAt: new Date().toISOString()
+            };
+        }
+
+        function applyProfileToForm(profile) {
+            if (!profile || typeof profile !== 'object') return;
+
+            document.getElementById('child-name').value = profile.name || '';
+            document.getElementById('caregiver-contact').value = profile.caregiverContact || '';
+            document.getElementById('child-physical').value = profile.physical || '';
+            document.getElementById('child-clothing').value = profile.clothing || '';
+            document.getElementById('water-attraction').checked = !!profile.waterAttraction;
+
+            const verbalSelect = document.getElementById('verbal-status');
+            if (profile.verbalStatus && Array.from(verbalSelect.options).some(opt => opt.value === profile.verbalStatus)) {
+                verbalSelect.value = profile.verbalStatus;
+            }
+
+            document.getElementById('name-response').value = profile.nameResponse || '';
+            document.getElementById('sensory-triggers').value = profile.sensoryTriggers || '';
+            document.getElementById('calming-cues').value = profile.calmingCues || '';
+            document.getElementById('medical-tracking').value = profile.medicalTracking || '';
+            setPhotoPreview(profile.photo || '');
+        }
+
+        function persistProfileToDB(profile, successMessage) {
+            return openDatabase().then((db) => {
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(STORE_NAME, 'readwrite');
+                    const store = tx.objectStore(STORE_NAME);
+                    store.put(profile, PROFILE_KEY);
+
+                    tx.oncomplete = () => {
+                        if (successMessage) showNotification(successMessage, 'success');
+                        resolve();
+                    };
+                    tx.onerror = (err) => {
+                        console.error('IndexedDB save error:', err);
+                        showNotification('Error saving to device database.', 'error');
+                        reject(err);
+                    };
+                });
+            }).catch((err) => {
+                console.error('Database open error during save:', err);
+                showNotification('Storage connection error.', 'error');
+            });
+        }
+
+        // --- IndexedDB CRUD Functions ---
+        async function saveProfile() {
+            resetClearConfirmState();
+            const profile = collectProfileData();
+            await persistProfileToDB(profile, 'Autism safety profile saved locally on device.');
+        }
+
+        async function loadSavedProfile() {
+            try {
+                const db = await openDatabase();
+                const tx = db.transaction(STORE_NAME, 'readonly');
+                const store = tx.objectStore(STORE_NAME);
+                const request = store.get(PROFILE_KEY);
+
+                request.onsuccess = () => {
+                    const profile = request.result;
+                    if (!profile) return;
+                    applyProfileToForm(profile);
+                };
+                request.onerror = (err) => console.error('IndexedDB load error:', err);
+            } catch (err) {
+                console.error('Database open error during load:', err);
+            }
+        }
+
+        function exportProfileBackup() {
+            resetClearConfirmState();
+            const profile = collectProfileData();
+            const backupPayload = {
+                app: 'SafeReturn',
+                schemaVersion: 1,
+                exportedAt: new Date().toISOString(),
+                profile
+            };
+
+            try {
+                const jsonString = JSON.stringify(backupPayload, null, 2);
+                const blob = new Blob([jsonString], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const dateStamp = new Date().toISOString().slice(0, 10);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `safereturn-profile-backup-${dateStamp}.json`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showNotification('Profile backup downloaded (.json). Keep it in a safe place.', 'success');
+            } catch (err) {
+                console.error('Backup export error:', err);
+                showNotification('Could not create backup file.', 'error');
+            }
+        }
+
+        function triggerBackupRestore() {
+            resetClearConfirmState();
+            const fileInput = document.getElementById('backup-file-input');
+            if (fileInput) {
+                fileInput.value = '';
+                fileInput.click();
+            }
+        }
+
+        function handleBackupFileSelect(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const candidateProfile = parsed && parsed.profile && typeof parsed.profile === 'object'
+                        ? parsed.profile
+                        : parsed;
+
+                    if (!candidateProfile || typeof candidateProfile !== 'object') {
+                        showNotification('Backup file format is not recognized.', 'error');
+                        return;
+                    }
+
+                    const restoredProfile = {
+                        name: typeof candidateProfile.name === 'string' ? candidateProfile.name : '',
+                        caregiverContact: typeof candidateProfile.caregiverContact === 'string' ? candidateProfile.caregiverContact : '',
+                        physical: typeof candidateProfile.physical === 'string' ? candidateProfile.physical : '',
+                        clothing: typeof candidateProfile.clothing === 'string' ? candidateProfile.clothing : '',
+                        waterAttraction: Boolean(candidateProfile.waterAttraction),
+                        verbalStatus: typeof candidateProfile.verbalStatus === 'string' ? candidateProfile.verbalStatus : 'Non-verbal (Does not speak)',
+                        nameResponse: typeof candidateProfile.nameResponse === 'string' ? candidateProfile.nameResponse : '',
+                        sensoryTriggers: typeof candidateProfile.sensoryTriggers === 'string' ? candidateProfile.sensoryTriggers : '',
+                        calmingCues: typeof candidateProfile.calmingCues === 'string' ? candidateProfile.calmingCues : '',
+                        medicalTracking: typeof candidateProfile.medicalTracking === 'string' ? candidateProfile.medicalTracking : '',
+                        photo: typeof candidateProfile.photo === 'string' && candidateProfile.photo.startsWith('data:image') ? candidateProfile.photo : '',
+                        updatedAt: new Date().toISOString()
+                    };
+
+                    applyProfileToForm(restoredProfile);
+                    await persistProfileToDB(restoredProfile, 'Profile restored from backup and saved to this device.');
+                } catch (err) {
+                    console.error('Backup restore parse error:', err);
+                    showNotification('Could not read backup file. Please select a valid SafeReturn JSON backup.', 'error');
+                }
+            };
+            reader.onerror = function() {
+                showNotification('Error reading selected backup file.', 'error');
+            };
+            reader.readAsText(file);
+        }
+
+        function resetClearConfirmState() {
+            pendingClearConfirm = false;
+            if (clearConfirmTimeout) {
+                clearTimeout(clearConfirmTimeout);
+                clearConfirmTimeout = null;
+            }
+            const clearBtn = document.getElementById('btn-clear-profile');
+            if (clearBtn) {
+                clearBtn.textContent = 'Clear Saved';
+                clearBtn.classList.remove('btn-confirm-danger');
+                clearBtn.style.background = '#627d98';
+            }
+        }
+
+        async function clearSavedProfile() {
+            const clearBtn = document.getElementById('btn-clear-profile');
+
+            if (!pendingClearConfirm) {
+                pendingClearConfirm = true;
+                if (clearBtn) {
+                    clearBtn.textContent = 'Click Again to Confirm Clear';
+                    clearBtn.classList.add('btn-confirm-danger');
+                    clearBtn.style.background = '#b71c1c';
+                }
+                showNotification('Click "Click Again to Confirm Clear" within 5 seconds to remove the saved profile and photo.', 'warning', 5000);
+
+                clearConfirmTimeout = setTimeout(() => {
+                    resetClearConfirmState();
+                }, 5000);
+                return;
+            }
+
+            resetClearConfirmState();
+
+            try {
+                const db = await openDatabase();
+                const tx = db.transaction(STORE_NAME, 'readwrite');
+                const store = tx.objectStore(STORE_NAME);
+                store.delete(PROFILE_KEY);
+
+                tx.oncomplete = () => {
+                    document.getElementById('child-name').value = '';
+                    document.getElementById('caregiver-contact').value = '';
+                    document.getElementById('child-physical').value = '';
+                    document.getElementById('child-clothing').value = '';
+                    document.getElementById('last-seen').value = '';
+                    document.getElementById('water-attraction').checked = false;
+                    document.getElementById('name-response').value = '';
+                    document.getElementById('sensory-triggers').value = '';
+                    document.getElementById('calming-cues').value = '';
+                    document.getElementById('medical-tracking').value = '';
+                    document.getElementById('child-photo').value = '';
+                    setPhotoPreview('');
+                    showNotification('Saved profile and photo removed.', 'success');
+                };
+                tx.onerror = (err) => {
+                    console.error('Error clearing profile:', err);
+                    showNotification('Could not clear saved profile.', 'error');
+                };
+            } catch (err) {
+                console.error('Database error during clear:', err);
+                showNotification('Storage connection error while clearing profile.', 'error');
+            }
+        }
+
+        function showNotification(msg, type = 'success', duration = 4000) {
+            const status = document.getElementById('action-status');
+            const colorMap = {
+                success: '#2e7d32',
+                warning: '#b26a00',
+                error: '#b71c1c'
+            };
+            status.textContent = msg;
+            status.style.color = colorMap[type] || colorMap.success;
+            status.style.display = 'block';
+
+            if (showNotification._timer) {
+                clearTimeout(showNotification._timer);
+            }
+            showNotification._timer = setTimeout(() => {
+                status.style.display = 'none';
+            }, duration);
+        }
+
+        function setAssistantStepControlsVisible(visible) {
+            document.getElementById('btn-retry-step').style.display = visible ? 'inline-block' : 'none';
+            document.getElementById('btn-skip-step').style.display = visible ? 'inline-block' : 'none';
+        }
+
+        function showVoiceBannerNotice(title, message) {
+            const banner = document.getElementById('voice-assistant-banner');
+            const titleEl = document.getElementById('assistant-step-title');
+            const promptEl = document.getElementById('assistant-prompt-display');
+            const stopBtn = document.getElementById('btn-stop-assistant');
+
+            titleEl.textContent = title;
+            promptEl.textContent = message;
+            stopBtn.textContent = 'Dismiss';
+            setAssistantStepControlsVisible(false);
+            banner.style.background = '#fff3e0';
+            banner.style.borderLeftColor = '#e65100';
+            banner.style.display = 'block';
+        }
+
+        function resetVoiceBannerStyle() {
+            const banner = document.getElementById('voice-assistant-banner');
+            const stopBtn = document.getElementById('btn-stop-assistant');
+            banner.style.background = '#e3f2fd';
+            banner.style.borderLeftColor = '#1976d2';
+            stopBtn.textContent = 'Stop';
+            setAssistantStepControlsVisible(true);
+        }
+
+        // --- Summary Text Assembly ---
+        function getSummaryText() {
+            const name = document.getElementById('child-name').value || 'Not specified';
+            const caregiver = document.getElementById('caregiver-contact').value || 'Not specified';
+            const phys = document.getElementById('child-physical').value || 'Not specified';
+            const cloth = document.getElementById('child-clothing').value || 'Not specified';
+            const seen = document.getElementById('last-seen').value || 'Not specified';
+            const water = document.getElementById('water-attraction').checked ? 'YES - IMMEDIATE SEARCH OF NEARBY WATER REQUIRED' : 'No known water attraction';
+            const verbal = document.getElementById('verbal-status').value;
+            const response = document.getElementById('name-response').value || 'Unknown';
+            const triggers = document.getElementById('sensory-triggers').value || 'None listed';
+            const calming = document.getElementById('calming-cues').value || 'None listed';
+            const tracking = document.getElementById('medical-tracking').value || 'None';
+
+            return `MISSING AUTISTIC CHILD REPORT DETAILS:\n` +
+                `- Name: ${name}\n` +
+                `- Parent / Guardian Callback: ${caregiver}\n` +
+                `- Physical: ${phys}\n` +
+                `- Clothing / Features: ${cloth}\n` +
+                `- Last Seen: ${seen}\n` +
+                `-----------------------------------------\n` +
+                `CRITICAL AUTISM / SEARCH FACTORS:\n` +
+                `- Water Attraction: ${water}\n` +
+                `- Verbal Status: ${verbal}\n` +
+                `- Response to Name: ${response}\n` +
+                `- Sensory Triggers to Avoid: ${triggers}\n` +
+                `- Calming Cues / Approach: ${calming}\n` +
+                `- Medical / Tracking IDs: ${tracking}\n` +
+                `-----------------------------------------\n` +
+                `Generated at: ${new Date().toLocaleTimeString()}`;
+        }
+
+        function copyDispatchSummary() {
+            const summary = getSummaryText();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(summary).then(() => {
+                    showNotification('Summary copied to clipboard!', 'success');
+                }).catch(() => {
+                    fallbackCopyText(summary);
+                });
+            } else {
+                fallbackCopyText(summary);
+            }
+        }
+
+        function fallbackCopyText(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showNotification('Summary copied to clipboard!', 'success');
+            } catch (e) {
+                showNotification('Unable to copy automatically. Select and copy your report text manually.', 'warning');
+            }
+            document.body.removeChild(temp);
+        }
+
+        async function shareReport() {
+            const summary = getSummaryText();
+            if (navigator.share) {
+                try {
+                    const shareData = {
+                        title: 'URGENT: Missing Child Alert (Autism)',
+                        text: summary
+                    };
+
+                    if (savedPhotoBase64 && navigator.canShare) {
+                        const res = await fetch(savedPhotoBase64);
+                        const blob = await res.blob();
+                        const photoFile = new File([blob], 'missing-child-photo.jpg', { type: 'image/jpeg' });
+                        if (navigator.canShare({ files: [photoFile] })) {
+                            shareData.files = [photoFile];
+                        }
+                    }
+
+                    await navigator.share(shareData);
+                    showNotification('Report shared successfully.', 'success');
+                } catch (err) {
+                    if (err.name !== 'AbortError') {
+                        copyDispatchSummary();
+                    }
+                }
+            } else {
+                copyDispatchSummary();
+            }
+        }
+
+        // --- Geolocation Capture ---
+        function captureCurrentLocation() {
+            if (!navigator.geolocation) {
+                showNotification('Geolocation is not supported by your browser.', 'warning');
+                return;
+            }
+            showNotification('Acquiring device GPS position...', 'success');
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const { latitude, longitude } = position.coords;
+                    const mapsUrl = `https://maps.google.com/?q=${latitude},${longitude}`;
+                    const locationInput = document.getElementById('last-seen');
+                    const note = `[GPS: ${latitude.toFixed(5)}, ${longitude.toFixed(5)} - ${mapsUrl}]`;
+                    
+                    locationInput.value = locationInput.value ? `${locationInput.value} ${note}` : note;
+                    showNotification('Location appended to report.', 'success');
+                },
+                (error) => {
+                    console.warn('Geolocation error:', error);
+                    showNotification('Could not acquire GPS position. Check location permissions.', 'warning');
+                },
+                { enableHighAccuracy: true, timeout: 8000 }
+            );
+        }
+
+        // --- Demo Data Preset ---
+        function loadDemoData() {
+            resetClearConfirmState();
+            document.getElementById('child-name').value = 'Noah Martinez (Noey)';
+            document.getElementById('caregiver-contact').value = 'Elena Martinez - (555) 890-4321';
+            document.getElementById('child-physical').value = '8 yo, 4 ft 1 in, 54 lbs, dark brown hair, brown eyes, gap between front teeth';
+            document.getElementById('child-clothing').value = 'Red zip hoodie, grey sweatpants, blue velcro sneakers, wearing soft green sensory headphones';
+            document.getElementById('last-seen').value = 'Near park gazebo / creek trail around 4:15 PM';
+            document.getElementById('water-attraction').checked = true;
+            document.getElementById('verbal-status').value = 'Non-verbal (Does not speak)';
+            document.getElementById('name-response').value = 'Does not turn to name; will run deeper into brush if shouted at';
+            document.getElementById('sensory-triggers').value = 'Sirens, dogs barking, direct eye contact, shouting, being grabbed from behind';
+            document.getElementById('calming-cues').value = 'Loves toy dinosaurs; hums theme from Bluey; responds to calm whisper and holding up a juice box';
+            document.getElementById('medical-tracking').value = 'Apple AirTag inside left shoe tongue (ID: Noah-Shoe-01)';
+            showNotification('Autism safety demo data loaded.', 'success');
+        }
+
+        // --- Printable Alert Flyer Preparation ---
+        function prepareAndPrintFlyer() {
+            document.getElementById('flyer-timestamp').textContent = `Generated: ${new Date().toLocaleString()}`;
+            document.getElementById('flyer-name').textContent = document.getElementById('child-name').value || 'Name Not Provided';
+            document.getElementById('flyer-caregiver').textContent = document.getElementById('caregiver-contact').value || 'Not Provided';
+            document.getElementById('flyer-physical').textContent = document.getElementById('child-physical').value || 'Not Provided';
+            document.getElementById('flyer-clothing').textContent = document.getElementById('child-clothing').value || 'Not Provided';
+            document.getElementById('flyer-last-seen').textContent = document.getElementById('last-seen').value || 'Not Provided';
+            document.getElementById('flyer-verbal').textContent = document.getElementById('verbal-status').value;
+            document.getElementById('flyer-name-response').textContent = document.getElementById('name-response').value || 'Unknown';
+            document.getElementById('flyer-triggers').textContent = document.getElementById('sensory-triggers').value || 'None listed';
+            document.getElementById('flyer-calming').textContent = document.getElementById('calming-cues').value || 'None listed';
+            document.getElementById('flyer-tracking').textContent = document.getElementById('medical-tracking').value || 'None';
+
+            const isWater = document.getElementById('water-attraction').checked;
+            document.getElementById('flyer-water-warning').style.display = isWater ? 'block' : 'none';
+
+            const previewImg = document.getElementById('photo-preview');
+            const flyerImg = document.getElementById('flyer-photo');
+            const flyerContainer = document.getElementById('flyer-photo-container');
+            
+            if (previewImg && previewImg.src && previewImg.src.startsWith('data:image')) {
+                flyerImg.src = previewImg.src;
+                flyerContainer.style.display = 'block';
+            } else {
+                flyerContainer.style.display = 'none';
+            }
+            
+            window.print();
+        }
+
+        // --- Refactored Web Speech & Guided Intake State ---
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition = null;
+        let activeTargetInputId = null;
+        let isRecognizing = false;
+        let pendingStartAction = null;
+        let stepTranscriptReceived = false;
+        let advanceStepTimer = null;
+        let speakFallbackTimer = null;
+
+        const assistantSteps = [
+            {
+                fieldId: 'child-name',
+                label: 'Step 1 of 6: Child’s Name',
+                prompt: "What is your child's full name and nickname?"
+            },
+            {
+                fieldId: 'child-physical',
+                label: 'Step 2 of 6: Physical Description',
+                prompt: "What is their approximate age, height, hair color, and eye color?"
+            },
+            {
+                fieldId: 'child-clothing',
+                label: 'Step 3 of 6: Clothing & Identifiers',
+                prompt: "What clothing were they wearing, and do they have headphones or distinctive items?"
+            },
+            {
+                fieldId: 'last-seen',
+                label: 'Step 4 of 6: Last Seen Details',
+                prompt: "Where and when were they last seen?"
+            },
+            {
+                fieldId: 'sensory-triggers',
+                label: 'Step 5 of 6: Sensory Triggers',
+                prompt: "What sensory triggers must responders avoid, like sirens or shouting?"
+            },
+            {
+                fieldId: 'calming-cues',
+                label: 'Step 6 of 6: Calming Cues',
+                prompt: "What special interests, songs, or phrases help calm your child?"
+            }
+        ];
+
+        let currentStepIndex = -1;
+        let isAssistantRunning = false;
+
+        function clearAdvanceStepTimer() {
+            if (advanceStepTimer) {
+                clearTimeout(advanceStepTimer);
+                advanceStepTimer = null;
+            }
+        }
+
+        function clearSpeakFallbackTimer() {
+            if (speakFallbackTimer) {
+                clearTimeout(speakFallbackTimer);
+                speakFallbackTimer = null;
+            }
+        }
+
+        function setMicListeningUI(fieldId, listening) {
+            document.querySelectorAll('.action-icon-btn.mic').forEach(btn => btn.classList.remove('listening'));
+            if (listening && fieldId) {
+                const inputEl = document.getElementById(fieldId);
+                const btn = inputEl?.parentElement?.querySelector('.action-icon-btn.mic');
+                if (btn) btn.classList.add('listening');
+            }
+        }
+
+        function beginRecognitionSession(targetFieldId, mode) {
+            if (!recognition) return;
+
+            activeTargetInputId = targetFieldId;
+            stepTranscriptReceived = false;
+
+            if (isRecognizing) {
+                pendingStartAction = () => beginRecognitionSession(targetFieldId, mode);
+                try {
+                    recognition.stop();
+                } catch (e) {
+                    console.warn('Stop before restart warning:', e);
+                }
+                return;
+            }
+
+            try {
+                recognition.start();
+            } catch (err) {
+                console.warn('Recognition start exception:', err);
+                isRecognizing = false;
+                setMicListeningUI(null, false);
+                if (mode === 'assistant' && isAssistantRunning) {
+                    showNotification('Could not start microphone for this step. Use Retry, Skip, or type in the field.', 'warning', 6000);
+                } else {
+                    showNotification('Unable to start microphone right now. Please try again or type directly.', 'warning');
+                }
+            }
+        }
+
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+
+            recognition.onstart = () => {
+                isRecognizing = true;
+                setMicListeningUI(activeTargetInputId, true);
+                if (!isAssistantRunning) {
+                    showNotification('Listening... speak now.', 'success');
+                }
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results?.[0]?.[0]?.transcript?.trim();
+                if (!transcript || !activeTargetInputId) return;
+
+                const input = document.getElementById(activeTargetInputId);
+                if (!input) return;
+
+                if (isAssistantRunning) {
+                    stepTranscriptReceived = true;
+                    input.value = input.value ? `${input.value} ${transcript}` : transcript;
+                } else {
+                    input.value = input.value ? `${input.value} ${transcript}` : transcript;
+                }
+            };
+
+            recognition.onerror = (event) => {
+                console.warn('Speech recognition error:', event.error);
+                isRecognizing = false;
+                setMicListeningUI(null, false);
+
+                if (isAssistantRunning) {
+                    if (event.error === 'no-speech') {
+                        showNotification('No speech detected. Speak now, click Retry, or click Skip.', 'warning', 5000);
+                    } else if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+                        showNotification('Microphone access blocked. Type in the highlighted field or click Skip.', 'warning', 6000);
+                    } else {
+                        showNotification('Voice capture interrupted. Click Retry, Skip, or type directly.', 'warning', 5000);
+                    }
+                    return;
+                }
+
+                if (event.error === 'no-speech') {
+                    showNotification('No speech heard. Try again or type directly.', 'warning');
+                } else {
+                    showNotification('Microphone input stopped or was not permitted. You can type directly instead.', 'warning');
+                }
+            };
+
+            recognition.onend = () => {
+                isRecognizing = false;
+                setMicListeningUI(null, false);
+
+                if (pendingStartAction) {
+                    const nextAction = pendingStartAction;
+                    pendingStartAction = null;
+                    nextAction();
+                    return;
+                }
+
+                activeTargetInputId = null;
+
+                if (isAssistantRunning && stepTranscriptReceived) {
+                    stepTranscriptReceived = false;
+                    currentStepIndex++;
+                    clearAdvanceStepTimer();
+                    advanceStepTimer = setTimeout(() => {
+                        executeStep(currentStepIndex);
+                    }, 500);
+                }
+            };
+        }
+
+        function toggleDictation(targetId) {
+            if (!SpeechRecognition) {
+                showNotification('Voice dictation is not supported in this browser. Type your details directly or open in Chrome, Edge, or Safari.', 'warning', 6000);
+                return;
+            }
+
+            if (isAssistantRunning) {
+                cancelVoiceAssistant();
+            }
+
+            if (isRecognizing && activeTargetInputId === targetId) {
+                pendingStartAction = null;
+                activeTargetInputId = null;
+                try {
+                    recognition.stop();
+                } catch (e) {
+                    console.warn('Stop dictation warning:', e);
+                }
+                setMicListeningUI(null, false);
+                return;
+            }
+
+            beginRecognitionSession(targetId, 'single');
+        }
+
+        function startVoiceAssistant() {
+            const hasSpeechSynthesis = 'speechSynthesis' in window;
+            const hasSpeechRecognition = Boolean(SpeechRecognition);
+
+            if (!hasSpeechSynthesis || !hasSpeechRecognition) {
+                const msg = 'Guided Voice Intake requires both Speech Synthesis and Speech Recognition, which are not available in this browser. You can use individual field microphones (where supported) or type directly into the form.';
+                showVoiceBannerNotice('Guided Voice Intake Unavailable', msg);
+                showNotification(msg, 'warning', 7000);
+                return;
+            }
+
+            clearAdvanceStepTimer();
+            clearSpeakFallbackTimer();
+            pendingStartAction = null;
+            resetVoiceBannerStyle();
+            window.speechSynthesis.cancel();
+
+            isAssistantRunning = true;
+            currentStepIndex = 0;
+            stepTranscriptReceived = false;
+            document.getElementById('voice-assistant-banner').style.display = 'block';
+
+            const runFirstStep = () => {
+                if (!isAssistantRunning) return;
+                speakText("Starting guided emergency intake. I will ask six questions. Speak clearly after each question.", () => {
+                    executeStep(currentStepIndex);
+                });
+            };
+
+            if (isRecognizing && recognition) {
+                pendingStartAction = runFirstStep;
+                try {
+                    recognition.stop();
+                } catch (e) {
+                    pendingStartAction = null;
+                    runFirstStep();
+                }
+            } else {
+                runFirstStep();
+            }
+        }
+
+        function cancelVoiceAssistant() {
+            isAssistantRunning = false;
+            currentStepIndex = -1;
+            stepTranscriptReceived = false;
+            pendingStartAction = null;
+            clearAdvanceStepTimer();
+            clearSpeakFallbackTimer();
+
+            window.speechSynthesis.cancel();
+            if (recognition && isRecognizing) {
+                try {
+                    recognition.stop();
+                } catch (e) {
+                    console.warn('Cancel recognition warning:', e);
+                }
+            }
+            isRecognizing = false;
+            activeTargetInputId = null;
+            setMicListeningUI(null, false);
+
+            resetVoiceBannerStyle();
+            document.getElementById('voice-assistant-banner').style.display = 'none';
+            showNotification('Voice intake stopped.', 'success');
+        }
+
+        function retryCurrentStep() {
+            if (!isAssistantRunning || currentStepIndex < 0 || currentStepIndex >= assistantSteps.length) return;
+            clearAdvanceStepTimer();
+            clearSpeakFallbackTimer();
+            stepTranscriptReceived = false;
+            executeStep(currentStepIndex);
+        }
+
+        function skipCurrentStep() {
+            if (!isAssistantRunning || currentStepIndex < 0) return;
+            clearAdvanceStepTimer();
+            clearSpeakFallbackTimer();
+            stepTranscriptReceived = false;
+            pendingStartAction = null;
+
+            if (isRecognizing && recognition) {
+                try {
+                    recognition.stop();
+                } catch (e) {
+                    console.warn('Skip step stop warning:', e);
+                }
+            }
+
+            currentStepIndex++;
+            executeStep(currentStepIndex);
+        }
+
+        function executeStep(index) {
+            if (!isAssistantRunning) return;
+
+            if (index >= assistantSteps.length) {
+                completeVoiceAssistant();
+                return;
+            }
+
+            const step = assistantSteps[index];
+            const bannerTitle = document.getElementById('assistant-step-title');
+            const bannerPrompt = document.getElementById('assistant-prompt-display');
+            const targetInput = document.getElementById(step.fieldId);
+
+            bannerTitle.textContent = step.label;
+            bannerPrompt.textContent = `"${step.prompt}"`;
+            targetInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            targetInput.focus();
+
+            speakText(step.prompt, () => {
+                if (!isAssistantRunning || currentStepIndex !== index) return;
+                beginRecognitionSession(step.fieldId, 'assistant');
+            });
+        }
+
+        function speakText(text, onComplete) {
+            clearSpeakFallbackTimer();
+
+            if (!('speechSynthesis' in window)) {
+                if (onComplete) onComplete();
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.95;
+            utterance.pitch = 1.0;
+            utterance.lang = 'en-US';
+
+            let finished = false;
+            const done = () => {
+                if (finished) return;
+                finished = true;
+                clearSpeakFallbackTimer();
+                if (onComplete) onComplete();
+            };
+
+            utterance.onend = done;
+            utterance.onerror = done;
+
+            // Safety timeout in case mobile browsers fail to fire speechSynthesis onend
+            const fallbackMs = Math.max(6000, text.length * 85);
+            speakFallbackTimer = setTimeout(done, fallbackMs);
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function completeVoiceAssistant() {
+            isAssistantRunning = false;
+            currentStepIndex = -1;
+            stepTranscriptReceived = false;
+            pendingStartAction = null;
+            clearAdvanceStepTimer();
+            clearSpeakFallbackTimer();
+            setMicListeningUI(null, false);
+
+            resetVoiceBannerStyle();
+            document.getElementById('voice-assistant-banner').style.display = 'none';
+            copyDispatchSummary();
+            speakText("Intake complete. Your autism emergency summary has been compiled and copied to your clipboard.");
+        }
+
+        // --- Init & Service Worker Registration ---
+        window.addEventListener('DOMContentLoaded', loadSavedProfile);
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then((reg) => console.log('Service Worker registered:', reg.scope))
+                    .catch((err) => console.error('Service Worker registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>

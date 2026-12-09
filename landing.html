@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a43">
+    <title>SafeReturn | Calm, Offline-Ready Autism Elopement Protocol</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --navy: #102a43;
+            --slate: #334e68;
+            --muted: #486581;
+            --teal: #146c94;
+            --crimson: #b71c1c;
+            --bg: #f4f6f8;
+            --card: #ffffff;
+            --border: #d9e2ec;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: #172b4d;
+            line-height: 1.55;
+        }
+        a { color: var(--teal); }
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid #f0b429;
+            outline-offset: 2px;
+        }
+
+        /* Header / Nav */
+        .site-header {
+            background: var(--navy);
+            color: #fff;
+            padding: 1rem 1.25rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 6px rgba(16, 42, 67, 0.14);
+        }
+        .nav-inner {
+            max-width: 1040px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+            flex-wrap: wrap;
+            font-size: 0.92rem;
+        }
+        .nav-links a {
+            color: #e6eef8;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .nav-links a:hover { text-decoration: underline; }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.25rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.96rem;
+            text-decoration: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: opacity 0.15s ease, transform 0.1s ease;
+        }
+        .btn:hover { opacity: 0.93; }
+        .btn-primary { background: var(--teal); color: #fff; }
+        .btn-accent { background: var(--crimson); color: #fff; }
+        .btn-secondary { background: var(--slate); color: #fff; }
+        .btn-outline {
+            background: #fff;
+            color: var(--navy);
+            border-color: var(--border);
+        }
+
+        /* Hero */
+        .hero {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 3rem 0;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+        .eyebrow {
+            display: inline-block;
+            background: #e6f2f8;
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.65rem;
+            border-radius: 4px;
+            margin-bottom: 0.75rem;
+        }
+        .hero h1 {
+            margin: 0 0 0.85rem;
+            font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+            line-height: 1.2;
+            color: var(--navy);
+        }
+        .hero p {
+            margin: 0 0 1.25rem;
+            color: var(--muted);
+            font-size: 1.03rem;
+        }
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        .hero-preview-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.35rem;
+        }
+        .preview-alert {
+            background: #ffebee;
+            border-left: 5px solid var(--crimson);
+            padding: 0.85rem 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+        .preview-alert strong {
+            color: var(--crimson);
+            display: block;
+            font-size: 0.95rem;
+        }
+        .preview-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 0.6rem;
+            font-size: 0.92rem;
+        }
+        .preview-list li {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.65rem 0.8rem;
+        }
+
+        /* Trust Strip */
+        .trust-strip {
+            background: var(--navy);
+            color: #f0f4f8;
+            padding: 1rem 0;
+        }
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Sections */
+        section.band { padding: 3rem 0; }
+        .section-title {
+            margin: 0 0 0.45rem;
+            font-size: 1.55rem;
+            color: var(--navy);
+        }
+        .section-subtitle {
+            margin: 0 0 1.75rem;
+            color: var(--muted);
+            max-width: 720px;
+        }
+
+        /* 3-Step Walkthrough */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.25rem;
+        }
+        .step-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.35rem;
+            box-shadow: 0 2px 6px rgba(16, 42, 67, 0.04);
+        }
+        .step-num {
+            display: inline-block;
+            background: var(--teal);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            margin-bottom: 0.65rem;
+        }
+        .step-card h3 {
+            margin: 0 0 0.45rem;
+            font-size: 1.1rem;
+            color: var(--navy);
+        }
+        .step-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.94rem;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.35rem;
+            align-items: stretch;
+        }
+        .price-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(16, 42, 67, 0.05);
+        }
+        .price-card.featured {
+            border: 2px solid var(--teal);
+        }
+        .price-tag {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin: 0.4rem 0 0.25rem;
+        }
+        .price-cadence {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.5rem;
+            display: grid;
+            gap: 0.5rem;
+            font-size: 0.93rem;
+        }
+
+        /* FAQ & Disclaimer */
+        .faq-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.15rem 1.35rem;
+            margin-bottom: 0.9rem;
+        }
+        .faq-item h3 {
+            margin: 0 0 0.35rem;
+            font-size: 1rem;
+            color: var(--navy);
+        }
+        .faq-item p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.93rem;
+        }
+        .disclaimer-box {
+            background: #fff8e6;
+            border: 1px solid #f5d08a;
+            border-left: 5px solid #b26a00;
+            border-radius: 8px;
+            padding: 1.1rem 1.3rem;
+            font-size: 0.9rem;
+            color: #4a3500;
+        }
+
+        footer {
+            background: var(--navy);
+            color: #cbd5e1;
+            padding: 2rem 1.25rem;
+            margin-top: 2rem;
+            font-size: 0.88rem;
+        }
+        .footer-inner {
+            max-width: 1040px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        footer a { color: #fff; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="nav-inner">
+            <a class="brand" href="./landing.html">SafeReturn</a>
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="#walkthrough">60-Second Walkthrough</a>
+                <a href="#pricing">Plans</a>
+                <a href="#faq">FAQ</a>
+                <a class="btn btn-primary" href="./index.html" style="padding: 0.45rem 0.9rem; font-size: 0.88rem;">Launch App</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="eyebrow">Autism Wandering &amp; Emergency Preparedness</span>
+                    <h1>Clear, calm responder details when every second matters—even without Wi-Fi.</h1>
+                    <p>SafeReturn helps parents and caregivers store a baseline autism safety profile ahead of time, then capture last-seen location, GPS coordinates, and clothing fast when a child wanders.</p>
+                    <div class="cta-row">
+                        <a class="btn btn-accent" href="./index.html">Open SafeReturn App</a>
+                        <a class="btn btn-outline" href="#pricing">See Plans &amp; Licensing</a>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0.85rem; margin-bottom: 0;">
+                        Includes immediate 911 &amp; NCMEC quick actions, water-first checklist, local device storage (<code>IndexedDB</code>), and printable alert flyers.
+                    </p>
+                </div>
+
+                <div class="hero-preview-card" aria-label="What SafeReturn prepares for responders">
+                    <div class="preview-alert">
+                        <strong>CRITICAL SEARCH PRIORITY</strong>
+                        <span style="font-size: 0.88rem; color: #7f0000;">Water attraction status, communication level, sensory triggers to avoid, and calming cues surfaced upfront.</span>
+                    </div>
+                    <ul class="preview-list">
+                        <li><strong>1. Baseline Profile:</strong> Save child details, caregiver callback phone, water risk, verbal status, trackers, and photo locally.</li>
+                        <li><strong>2. Rapid Incident Capture:</strong> Attach a GPS pin, use 6-step guided voice intake or per-field mic dictation, and record clothing &amp; last seen time.</li>
+                        <li><strong>3. Instant Sharing &amp; Print Flyer:</strong> Copy or share a structured responder summary, or print a formatted Missing Child Alert poster.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Strip -->
+        <div class="trust-strip">
+            <div class="container trust-grid">
+                <div><strong>Local-First Storage:</strong> Profiles and photos are saved in your browser's <code>IndexedDB</code>, with JSON backup &amp; restore.</div>
+                <div><strong>Offline-Ready Core:</strong> Cached profiles, elopement checklist, and alert flyers remain accessible without network access.</div>
+                <div><strong>No Monthly Trap:</strong> Built around one-time parent access and annual organization packs—not forced subscriptions.</div>
+            </div>
+        </div>
+
+        <!-- 60-Second Walkthrough -->
+        <section id="walkthrough" class="band">
+            <div class="container">
+                <h2 class="section-title">60-Second Walkthrough</h2>
+                <p class="section-subtitle">Designed so preparation happens calmly in advance and response takes seconds under pressure.</p>
+
+                <div class="steps-grid">
+                    <article class="step-card">
+                        <span class="step-num">STEP 1 · PREPARE</span>
+                        <h3>Save the Baseline Profile</h3>
+                        <p>Enter your child's name, guardian callback number, physical traits, water-attraction alert, verbal/communication status, sensory triggers, calming cues, and photo—then export a JSON backup.</p>
+                    </article>
+
+                    <article class="step-card">
+                        <span class="step-num">STEP 2 · CAPTURE</span>
+                        <h3>Add Last Seen, GPS &amp; Voice Notes</h3>
+                        <p>Tap the GPS pin to append coordinates and a map link, record clothing/last-seen details via the 6-step guided voice intake (with Retry and Skip controls) or individual field mics, or load demo data to test.</p>
+                    </article>
+
+                    <article class="step-card">
+                        <span class="step-num">STEP 3 · ACT &amp; SHARE</span>
+                        <h3>Call 911, Share Details &amp; Print Flyer</h3>
+                        <p>Follow the water-first and concealed-space checklist, copy or share the formatted responder summary, and print a clean Missing Child / Autism Alert flyer with photo and caregiver contact info.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section id="pricing" class="band" style="background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+            <div class="container">
+                <h2 class="section-title">Plans &amp; Licensing</h2>
+                <p class="section-subtitle">Start free with core emergency tools, or unlock full preparedness and multi-family/organization features.</p>
+
+                <div class="pricing-grid">
+                    <article class="price-card">
+                        <div>
+                            <h3 style="margin: 0; color: var(--navy);">Free Core</h3>
+                            <div class="price-tag">$0</div>
+                            <div class="price-cadence">Immediate crisis essentials</div>
+                            <ul class="feature-list">
+                                <li>&#10003; Quick call links for 911 and NCMEC</li>
+                                <li>&#10003; Water-first &amp; concealed-space checklist</li>
+                                <li>&#10003; 1 local profile in <code>IndexedDB</code></li>
+                                <li>&#10003; Copy &amp; share responder summary</li>
+                            </ul>
+                        </div>
+                        <a class="btn btn-outline" href="./index.html">Start Free in App</a>
+                    </article>
+
+                    <article class="price-card featured">
+                        <div>
+                            <h3 style="margin: 0; color: var(--navy);">SafeReturn Pro</h3>
+                            <div class="price-tag">$19</div>
+                            <div class="price-cadence">One-time purchase · No subscription</div>
+                            <ul class="feature-list">
+                                <li>&#10003; Everything in Free Core</li>
+                                <li>&#10003; 6-step guided voice intake &amp; field dictation</li>
+                                <li>&#10003; 1-tap GPS pin &amp; printable alert flyer with photo</li>
+                                <li>&#10003; JSON profile backup &amp; restore</li>
+                            </ul>
+                        </div>
+                        <!-- Replace href with your Stripe Checkout or Lemon Squeezy URL -->
+                        <a class="btn btn-primary" href="https://buy.stripe.com/your-actual-link" target="_blank" rel="noopener noreferrer">Get SafeReturn Pro</a>
+                    </article>
+
+                    <article class="price-card">
+                        <div>
+                            <h3 style="margin: 0; color: var(--navy);">Organization Pack</h3>
+                            <div class="price-tag">$149/yr</div>
+                            <div class="price-cadence">For nonprofits, schools, clinics &amp; outreach</div>
+                            <ul class="feature-list">
+                                <li>&#10003; Bulk family access codes / onboarding guide</li>
+                                <li>&#10003; Family &amp; caregiver preparation checklist</li>
+                                <li>&#10003; Walkthrough support for staff or advocates</li>
+                            </ul>
+                        </div>
+                        <a class="btn btn-secondary" href="mailto:YOUR_ORG_INQUIRY_EMAIL?subject=SafeReturn%20Organization%20Pack%20Inquiry">Request Organization Pack</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ & Safety Disclaimer -->
+        <section id="faq" class="band">
+            <div class="container">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Straight answers on offline behavior, privacy, and how SafeReturn fits into an emergency response.</p>
+
+                <div class="faq-item">
+                    <h3>Does SafeReturn work without an internet connection?</h3>
+                    <p>Yes for your saved profile, photo, elopement checklist, backup/restore, and printable flyer once cached by the service worker over HTTPS. Browser voice recognition and GPS lookup can depend on OS/browser capabilities, permissions, and network availability.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Where is my child's profile and photo stored?</h3>
+                    <p>Data is stored locally on your device in browser <code>IndexedDB</code> rather than a central cloud database. Use <strong>Export Backup</strong> to save a <code>.json</code> copy if you switch devices or clear browser storage.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Does SafeReturn replace calling 911 or searching nearby water?</h3>
+                    <p>No. Always dial 911 (or your local emergency number) immediately and check nearby water and enclosed spaces first.</p>
+                </div>
+
+                <div class="disclaimer-box" style="margin-top: 1.5rem;">
+                    <strong>Safety &amp; Emergency Notice:</strong> SafeReturn is a preparedness and communication template designed to help organize details for responders. It does not dispatch emergency services, monitor alerts, or replace law enforcement, search-and-rescue teams, medical devices, or physical safety barriers.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <strong style="color: #fff;">SafeReturn</strong> &mdash; Missing Child &amp; Autism Elopement Protocol
+            </div>
+            <div>
+                <a href="./index.html">Launch App</a> &middot;
+                <a href="#pricing">Plans</a> &middot;
+                <a href="mailto:juandalynl@gmail.com">Contact</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
